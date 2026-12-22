@@ -52,7 +52,7 @@ window.SITE = {
     },
     {
       link: "https://www.roblox.com/games/18799085098/Hide-or-OOF",
-      role: "Programmer",
+      role: "Lead Programmer",
       stats: [
         { label: "Peak players", value: "60,000+" }
       ],
