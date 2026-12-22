@@ -5,16 +5,16 @@ window.GAME_DATA = {
     "name": "Slap Battles",
     "description": "A game about slapping people into oblivion using different gloves with unique abilities.",
     "creator": "Slap Battles",
-    "visits": 3719900425,
-    "favorites": 4735217,
+    "visits": 3719907800,
+    "favorites": 4735226,
     "thumbnail": "assets/games/6403373529.webp"
   },
   "18799085098": {
     "name": "Hide or OOF!",
     "description": "Hide or OOF is a combination of hide and seek and prop hunt! The game was previously called Hide or Die.",
     "creator": "0 CCU Games",
-    "visits": 829979674,
-    "favorites": 9701255,
+    "visits": 829985446,
+    "favorites": 9701259,
     "thumbnail": "assets/games/18799085098.webp"
   },
   "13278651209": {
