@@ -7,7 +7,7 @@ Static site for jcldev.com, hosted on GitHub Pages. No build step.
 - `index.html` – page structure
 - `styles.css` – look and feel (colors are at the top of the file)
 - `content.js` – **all text, games, videos and images**. Edit this to change what the site shows.
-- `main.js` – turns `content.js` into the page (video embeds, tabs, copy buttons)
+- `main.js` – turns `content.js` into the page (video links, tabs, copy buttons)
 - `games-data.js` – game names, descriptions, visits and thumbnails fetched from Roblox. Generated; don't edit.
 - `scripts/fetch-games.mjs` – fetches that data for every game `link` in `content.js`. A GitHub Action
   (`.github/workflows/update-games.yml`) runs it daily and when `content.js` changes, and commits the result,

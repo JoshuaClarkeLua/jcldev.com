@@ -10,8 +10,9 @@
   Images: a path in the assets folder (for example "assets/ui/shop-menu.png")
   or a full https:// link.
 
-  Showcase clips can also play just part of a YouTube video: set start and end
-  ("2:40"), and credit to the name of whoever recorded it. The credit links to the
+  YouTube videos open on YouTube in a new tab. Showcase clips can start partway in:
+  set start ("2:40"). YouTube can't stop at a set time, so end is only a note of where
+  the clip finishes. Set credit to the name of whoever recorded it. The credit links to the
   original video. When you swap in your own upload, change video and update or
   delete start, end and credit.
 */

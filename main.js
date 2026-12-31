@@ -43,14 +43,17 @@
   function seconds(t) {
     return String(t || 0).split(":").reduce(function (total, part) { return total * 60 + Number(part); }, 0);
   }
-  function mediaHTML(video, image, label, start, end) {
+  // YouTube link that starts at the clip's start time, if it has one.
+  function watchUrl(video, start) {
+    return "https://www.youtube.com/watch?v=" + youtubeId(video) + (start ? "&t=" + seconds(start) + "s" : "");
+  }
+  function mediaHTML(video, image, label, start) {
     if (video) {
       var yt = youtubeId(video);
       if (yt) {
         var poster = image || "https://i.ytimg.com/vi/" + yt + "/hqdefault.jpg";
-        return '<div class="media"><button class="media__poster" data-embed="https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0' +
-          (start ? "&start=" + seconds(start) : "") + (end ? "&end=" + seconds(end) : "") + '" aria-label="Play video: ' + esc(label) + '">' +
-          '<img src="' + esc(poster) + '" alt="" loading="lazy"><span class="media__play">' + ICONS.play + "</span></button></div>";
+        return '<div class="media"><a class="media__poster" href="' + esc(watchUrl(video, start)) + '" target="_blank" rel="noopener" aria-label="Watch on YouTube: ' + esc(label) + '">' +
+          '<img src="' + esc(poster) + '" alt="" loading="lazy"><span class="media__play">' + ICONS.play + "</span></a></div>";
       }
       var st = video.match(/streamable\.com\/(?:e\/)?(\w+)/);
       if (st) {
@@ -157,11 +160,11 @@
   $("showcase-panels").innerHTML = groups.map(function (g, i) {
     var items = (g.items || []).map(function (it, k) {
       var label = it.title || g.tab + " sample";
-      var media = mediaHTML(it.video, it.image, label, it.start, it.end) || placeholder(ICONS.video, g.tab + " video or image");
+      var media = mediaHTML(it.video, it.image, label, it.start) || placeholder(ICONS.video, g.tab + " video or image");
       return '<article class="work" style="--i:' + k + '"><div class="work__media">' + media + "</div>" +
         (it.title ? "<h3>" + esc(it.title) + "</h3>" : "") +
         (it.caption ? "<p>" + esc(it.caption) + "</p>" : "") +
-        (it.credit ? '<p class="work__credit">Footage: ' + link(it.video + (it.start && youtubeId(it.video) ? "&t=" + seconds(it.start) + "s" : ""), esc(it.credit)) + "</p>" : "") + "</article>";
+        (it.credit ? '<p class="work__credit">Footage: ' + link(youtubeId(it.video) ? watchUrl(it.video, it.start) : it.video, esc(it.credit)) + "</p>" : "") + "</article>";
     }).join("");
     return '<div class="showcase" role="tabpanel" id="panel-' + i + '" aria-labelledby="tab-' + i + '"' + (i === 0 ? "" : " hidden") + ">" + items + "</div>";
   }).join("");
@@ -216,15 +219,6 @@
       if (navigator.clipboard) navigator.clipboard.writeText(value).then(done, function () { selectText(btn); });
       else selectText(btn);
       return;
-    }
-    var poster = e.target.closest(".media__poster");
-    if (poster) {
-      var frame = document.createElement("iframe");
-      frame.src = poster.getAttribute("data-embed");
-      frame.title = poster.getAttribute("aria-label");
-      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      frame.allowFullscreen = true;
-      poster.replaceWith(frame);
     }
   });
   function selectText(btn) {
